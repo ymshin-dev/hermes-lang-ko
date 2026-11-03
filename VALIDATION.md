@@ -1,14 +1,16 @@
-# Validation — v1.0.0
+# Validation — v1.1.0
 
-Sources: hermes-agent branch `ko-locale` @ `313fa2eedf` — `locales/ko.yaml`, `locales/ko.tui.yaml`
-(bundled Korean, copied verbatim), `locales/en.yaml` (3,432 keys), `locales/_keys.tui.json`
-(1,259 keys), `locales/_keys.desktop.json` (4,987 keys), and the branch's desktop TS overlays
-(`apps/desktop/src/i18n/ko*.ts`) converted into `locales/ko.desktop.yaml`.
+Sources: hermes-agent `main` @ `ad2b705b49` (v0.22.6+414) — `locales/en.yaml` (3,515 keys),
+`locales/_keys.tui.json` (1,390 keys), `locales/_keys.desktop.json` (5,523 keys), and the bundled
+Korean `locales/ko.yaml` / `locales/ko.tui.yaml`. The Desktop catalog starts from the existing
+`ko-locale` overlays (`313fa2eedf`) and was carried forward to the current English catalog; new
+and changed strings were translated with Gemini 3.5 Flash Lite and then reviewed for terminology
+and natural Korean.
 
-Coverage: core 3432/3432 · TUI 1259/1259 · desktop 4888/4987 — 99 desktop keys intentionally
-absent (see the list below).
+Coverage: core 3515/3515 · TUI 1390/1390 · desktop 5449/5523 — 74
+desktop keys intentionally absent (see the list below).
 
-## `hermes plugins validate` (run from the hermes-agent `ko-locale` worktree)
+## `hermes plugins validate` (run from this repository)
 
 <!-- VALIDATE_BEGIN -->
 
@@ -18,107 +20,80 @@ absent (see the list below).
 ✓ requires_hermes — spec '>=0.21.6' parses
 ✓ config schema — not declared
 ✓ requires_env — all entries UPPER_SNAKE
+✓ oauth — not declared
 ✓ loadable — entry: locales/ (language pack)
 ✓ python dependencies — none declared
 ✓ capability probe — skipped (no __init__.py)
 ✓ built-in tool collisions — no tools to check
-✓ security scan — caution
+✓ security scan — safe
 ✓ no core override — no runtime rebinds of Hermes core
-✓ locale ko.desktop — ko.desktop.yaml: 4888 key(s), 4888 match the English 
+✓ locale ko.desktop — ko.desktop.yaml: 5449 key(s), 5449 match the English
 desktop catalog
-✓ locale ko.tui — ko.tui.yaml: 1259 key(s), 1259 match the English tui catalog
-✓ locale ko — ko.yaml: 3432 key(s), 3432 match the English core catalog
+✓ locale ko.tui — ko.tui.yaml: 1390 key(s), 1390 match the English tui catalog
+✓ locale ko — ko.yaml: 3515 key(s), 3515 match the English core catalog
 ⚠ no __init__.py — capability probe skipped (manifest-only plugin)
-⚠ security scan caution: curl_pipe_shell (VALIDATION.md:40), curl_pipe_shell 
-(ko.desktop.yaml:3472)
+◆ Isolation — portable plugin (no Python): runs anywhere
 
 Validation passed.
 ```
 
 <!-- VALIDATE_END -->
 
-The *caution* finding is translated UI text that mentions `curl | sh` (the English original
-contains the same words); a language pack ships no code.
-
 ## Key-set / placeholder parity script
 
 ```
-[core]     ko.yaml: 3432 keys · en.yaml: 3432 · missing: 0 · stray: 0 · placeholder_mismatch: 0
-[tui]      ko.tui.yaml: 1259 keys · _keys.tui.json: 1259 · missing: 0 · stray: 0
-[desktop]  ko.desktop.yaml: 4888 keys · _keys.desktop.json: 4987 · missing: 99 · stray: 0
+[core]     ko.yaml: 3515 keys · en.yaml: 3515 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[tui]      ko.tui.yaml: 1390 keys · _keys.tui.json: 1390 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[desktop]  ko.desktop.yaml: 5449 keys · _keys.desktop.json: 5523 · missing: 74 · stray: 0 · placeholder_mismatch: 0
 RESULT: PASS (desktop missing = the documented skips listed below)
 ```
 
-Generation-time desktop checks: every English function leaf's Korean counterpart was probed with
-sentinel arguments (`⟦i⟧`, then empty-string, numeric and boolean replacements — the shapes
-`apps/desktop/src/i18n/catalog-completeness.test.ts` uses) and the emitted positional
-`{0}`/`{1}` template must reproduce the function's output for every shape. 613 function entries
-converted this way; placeholder parity against the English templates reports `en-only: 0`,
-`ko-only: 0`.
+Generation-time desktop checks: 734 function leaves are expressed as positional templates. The
+carried-over leaves keep the sentinel-probed templates from the original pack generation
+(`⟦i⟧`, then empty-string, numeric and boolean replacements — the shapes
+`apps/desktop/src/i18n/catalog-completeness.test.ts` uses); new and changed leaves were translated
+from the English template with the same argument order. Placeholder parity against the English
+templates reports `en-only: 0`, `ko-only: 0`; optional placeholders that a single positional string
+cannot branch on are omitted (the English default wording is used).
 
-## Intentionally absent desktop keys (99)
+## Intentionally absent desktop keys (74)
 
-**Branching / boolean-toggle function leaves (37)** — rendering picks a side on a
-boolean/identifier argument or needs a structured argument; a positional string would pin one
-branch, so English shows through:
+**Structured leaves (4)**
 
 ```
-assistant.catalogInstall.serverNotConnected
-assistant.tool.titleTemplates.runningPrefixedTool
-assistant.tool.titleTemplates.runningTool
-commandCenter.maintenance.bytes
+composer.followUpPlaceholders
+composer.newSessionPlaceholders
+intro.custom
+sidebar.projects.branchOff
+```
+
+**Branching / boolean-toggle function leaves (11)** — rendering picks a side on a boolean or count
+argument; a positional string would pin one branch, so English shows through:
+
+```
 commandCenter.pets.toggleFailed
 connectorsPage.tools.conflictBody
 desktop.yoloSystem
-install.testSucceeded
-intro.custom
 messaging.waitingSince
-preview.noInlineBody
-preview.web.finishedRestarting
-preview.web.loadFailedConsole
-rightSidebar.folderTip
-settings.billing.charge.added
-settings.billing.errors.rateLimited.message
-settings.billing.errors.stripeUnavailable.message
-settings.billing.plan.effectScheduled
-settings.gateway.connectedTo
-settings.localModels.downloadEtaHours
-settings.mcp.capabilitySummary
 settings.model.moaReferenceToggle
-settings.plugins.installModal.catalogPinned
-settings.plugins.installModal.serverNotConnected
 settings.plugins.installModal.skillsReady
-settings.vault.identifierShown
-shell.modelMenu.limitedTip
-shell.modelMenu.priceTitle
-shell.modelMenu.usageLeft
-shell.modelMenu.usageWindow
-sidebar.projects.branchOff
 sidebar.projects.toggle
 skills.hub.installBlockedMessage
-skills.plugins.catalogProvenance
 skills.toggleToolset
 ui.sidebar.toggle
 webhooks.toggleFailed
 ```
 
-**List/object leaves (2)** — text-only packs cannot carry them:
-
-```
-composer.followUpPlaceholders
-composer.newSessionPlaceholders
-```
-
-**Korean copy identical to English (60)** — plain URLs, placeholder examples, id-like strings
-(`composer.url`, `artifacts.zero`, `settings.connections.kindSsh`, …); shipping them would pin a
-frozen English copy over Hermes's bundled English, and the English fallback renders the same text:
+**Korean copy identical to English (59)** — plain URLs, numeric strings, product names and
+placeholder examples; shipping them would pin a frozen English copy over Hermes's bundled English:
 
 ```
 artifacts.colLocationLink
 artifacts.zero
 assistant.catalogInstall.requiresHermes
+butterbar.legal.after
+commandCenter.maintenance.bytes
 composer.themeTryPost
-composer.url
 composer.urlPlaceholder
 composer.voiceEngineLiveShort
 connectorsPage.add.authOauth
@@ -139,7 +114,9 @@ modelPicker.pro
 onboarding.pro
 preview.diff
 profiles.remoteOverride.urlPlaceholder
+promptNotices.desktopCommands.historyHermes
 prompts.vaultSaveIdentifierPlaceholder
+rightSidebar.folderTip
 sendDiagnostics.links.discord
 sendDiagnostics.links.github
 sendDiagnostics.links.portal
@@ -148,7 +125,6 @@ settings.billing.state.autoRefill.notAvailablePill
 settings.config.attachmentSizeUnit
 settings.connections.kindCloud
 settings.connections.kindSsh
-settings.connections.urlTitle
 settings.customEndpoints.namePlaceholder
 settings.gateway.cloudSignInTitle
 settings.gateway.cloudTitle
@@ -158,16 +134,13 @@ settings.nav.mcp
 settings.notifications.testTitle
 settings.plugins.installModal.repoPlaceholder
 settings.vault.cvcField
+settings.vault.identifierShown
 settings.vault.originPlaceholder
 settings.vault.originPlaceholderCheckout
-shell.gatewayMenu.gateway
-shell.statusbar.agents
+shell.modelOptions.daybreak
 shell.statusbar.contextUsagePanel.categories.mcp
 shell.statusbar.cron
-shell.statusbar.gateway
-shell.statusbar.gatewayTitle
 shell.statusbar.systemResources.ram
-shell.statusbar.toggleCommandCenter
 sidebar.filter.pr
 updates.appName
 updates.versionDetailsDistributionStore
@@ -178,8 +151,7 @@ webhooks.deliverOptions.telegram
 
 ## Note on the core and TUI catalogs
 
-They mirror the Korean translations Hermes itself bundles (`hermes --tui`'s
-`locales/ko.tui.yaml` and the core `locales/ko.yaml`, shipped on the `ko-locale` branch).
-Hermes keeps updating those files upstream; this pack carries the `313fa2eedf` revision so the
-declared language validates terminal-to-desktop, and a partial pack still degrades key-by-key to
-the bundled English if upstream revises wording.
+They mirror the Korean translations Hermes itself bundles (`locales/ko.yaml` and
+`locales/ko.tui.yaml` on `main`). Hermes keeps updating those files upstream; this pack carries the
+`ad2b705b49` (v0.22.6+414) revision so the declared language validates terminal-to-desktop, and a
+partial pack still degrades key-by-key to the bundled English if upstream revises wording.
