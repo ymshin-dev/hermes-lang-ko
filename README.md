@@ -14,7 +14,10 @@ Hermes layers over its bundled English:
 | `locales/ko.desktop.yaml` | Hermes Desktop | `apps/desktop/src/i18n/en.ts` (`locales/_keys.desktop.json`) | 5634 / 5715 (81 skipped, see below) |
 
 The core and TUI catalogs are the Korean translations bundled with Hermes (`locales/ko.yaml`,
-`locales/ko.tui.yaml` on `main`, `02f83f432d` / v0.23.4-363); the pack carries them so
+`locales/ko.tui.yaml` on `main`, `02f83f432d` / v0.23.4-363), carried verbatim except for the 22
+values upstream still ships in English inside the Korean catalog (the `/model --once` and
+`/model` continuation lines, the usage-limit model picker, the Kanban wake messages, the `/fast`
+feature names and two config labels) — those are translated here. The pack carries the catalogs so
 `hermes plugins validate` sees a complete declared language and older installs keep working. The
 Desktop catalog is the pack's added value: the existing Korean desktop overlays from the
 `ko-locale` branch, carried forward to the current English desktop catalog. New and changed
@@ -99,7 +102,8 @@ never errors.
   MIT license).
 - `locales/ko.yaml`, `locales/ko.tui.yaml` — Korean core/TUI translations bundled with
   [hermes-agent](https://github.com/NousResearch/hermes-agent) `main` (`02f83f432d`, v0.23.4-363),
-  kept in step with the current English catalogs (copied verbatim from the upstream repo).
+  kept in step with the current English catalogs (copied from the upstream repo; 22 values that
+  upstream still ships in English are translated in this pack).
 - `locales/ko.desktop.yaml` — the Korean desktop overlays originally from the `ko-locale` branch
   (`313fa2eedf`), carried forward to the current `apps/desktop/src/i18n/en.ts`. Each function leaf
   is expressed as a positional template (784 function entries). New and changed strings were

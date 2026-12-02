@@ -9,6 +9,12 @@ and reviewed for terminology and natural Korean during this sync.
 Coverage: core 3577/3577 · TUI 1445/1445 · desktop 5634/5715 — 81
 desktop keys intentionally absent (see the list below).
 
+The core catalog is the bundled Korean one verbatim apart from 22 values upstream still ships in
+English (`gateway.model.err_once_local`, `gateway.model.local_next_turn`,
+`gateway.usage_limit.*`, `gateway.kanban.wake.*`, `cli.commands.fast.feature_*`,
+`cli.config.key_cmd_token`, `cli.config.token_provider`); those are translated in this pack and
+keep every `{placeholder}` name intact (0 mismatches).
+
 ## `hermes plugins validate` (run from this repository)
 
 <!-- VALIDATE_BEGIN -->
