@@ -1,13 +1,12 @@
-# Validation — v1.1.0
+# Validation — v1.2.0
 
-Sources: hermes-agent `main` @ `ad2b705b49` (v0.22.6+414) — `locales/en.yaml` (3,515 keys),
-`locales/_keys.tui.json` (1,390 keys), `locales/_keys.desktop.json` (5,523 keys), and the bundled
-Korean `locales/ko.yaml` / `locales/ko.tui.yaml`. The Desktop catalog starts from the existing
-`ko-locale` overlays (`313fa2eedf`) and was carried forward to the current English catalog; new
-and changed strings were translated with Gemini 3.5 Flash Lite and then reviewed for terminology
-and natural Korean.
+Sources: hermes-agent `main` @ `02f83f432d` (v0.23.4-363) — `locales/en.yaml` (3,577 keys),
+`locales/_keys.tui.json` (1,445 keys), `locales/_keys.desktop.json` (5,715 keys), and the bundled
+Korean `locales/ko.yaml` / `locales/ko.tui.yaml`. The Desktop catalog carries the existing
+`ko-locale` overlays forward to the current English catalog; new and changed strings were translated
+and reviewed for terminology and natural Korean during this sync.
 
-Coverage: core 3515/3515 · TUI 1390/1390 · desktop 5449/5523 — 74
+Coverage: core 3577/3577 · TUI 1445/1445 · desktop 5634/5715 — 81
 desktop keys intentionally absent (see the list below).
 
 ## `hermes plugins validate` (run from this repository)
@@ -27,10 +26,10 @@ desktop keys intentionally absent (see the list below).
 ✓ built-in tool collisions — no tools to check
 ✓ security scan — safe
 ✓ no core override — no runtime rebinds of Hermes core
-✓ locale ko.desktop — ko.desktop.yaml: 5449 key(s), 5449 match the English
+✓ locale ko.desktop — ko.desktop.yaml: 5634 key(s), 5634 match the English 
 desktop catalog
-✓ locale ko.tui — ko.tui.yaml: 1390 key(s), 1390 match the English tui catalog
-✓ locale ko — ko.yaml: 3515 key(s), 3515 match the English core catalog
+✓ locale ko.tui — ko.tui.yaml: 1445 key(s), 1445 match the English tui catalog
+✓ locale ko — ko.yaml: 3577 key(s), 3577 match the English core catalog
 ⚠ no __init__.py — capability probe skipped (manifest-only plugin)
 ◆ Isolation — portable plugin (no Python): runs anywhere
 
@@ -42,41 +41,46 @@ Validation passed.
 ## Key-set / placeholder parity script
 
 ```
-[core]     ko.yaml: 3515 keys · en.yaml: 3515 · missing: 0 · stray: 0 · placeholder_mismatch: 0
-[tui]      ko.tui.yaml: 1390 keys · _keys.tui.json: 1390 · missing: 0 · stray: 0 · placeholder_mismatch: 0
-[desktop]  ko.desktop.yaml: 5449 keys · _keys.desktop.json: 5523 · missing: 74 · stray: 0 · placeholder_mismatch: 0
+[core]     ko.yaml: 3577 keys · en.yaml: 3577 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[tui]      ko.tui.yaml: 1445 keys · _keys.tui.json: 1445 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[desktop]  ko.desktop.yaml: 5634 keys · _keys.desktop.json: 5715 · missing: 81 · stray: 0 · placeholder_mismatch: 0
 RESULT: PASS (desktop missing = the documented skips listed below)
 ```
 
-Generation-time desktop checks: 734 function leaves are expressed as positional templates. The
-carried-over leaves keep the sentinel-probed templates from the original pack generation
-(`⟦i⟧`, then empty-string, numeric and boolean replacements — the shapes
-`apps/desktop/src/i18n/catalog-completeness.test.ts` uses); new and changed leaves were translated
-from the English template with the same argument order. Placeholder parity against the English
-templates reports `en-only: 0`, `ko-only: 0`; optional placeholders that a single positional string
-cannot branch on are omitted (the English default wording is used).
+Generation-time desktop checks: 784 function leaves are expressed as positional templates. Every
+template was derived from the English function with sentinel probing (`⟦i⟧`, then empty-string,
+numeric and boolean replacements — the shapes `apps/desktop/src/i18n/catalog-completeness.test.ts`
+uses); new and changed leaves were translated from the English template with the same argument
+order. Placeholder parity against the English templates reports `en-only: 0`, `ko-only: 0`; optional
+placeholders that a single positional string cannot branch on are omitted (the English default
+wording is used).
 
-## Intentionally absent desktop keys (74)
+## Intentionally absent desktop keys (81)
 
-**Structured leaves (4)**
+**Structured leaves (6)**
 
 ```
-composer.followUpPlaceholders
-composer.newSessionPlaceholders
 intro.custom
+settings.backup.replaces
+settings.backup.keeps
 sidebar.projects.branchOff
+composer.newSessionPlaceholders
+composer.followUpPlaceholders
 ```
 
-**Branching / boolean-toggle function leaves (11)** — rendering picks a side on a boolean or count
-argument; a positional string would pin one branch, so English shows through:
+**Branching / passthrough function labels (15)**
 
 ```
+assistant.catalogInstall.requiresHermes
+commandCenter.maintenance.bytes
 commandCenter.pets.toggleFailed
 connectorsPage.tools.conflictBody
 desktop.yoloSystem
 messaging.waitingSince
+rightSidebar.folderTip
 settings.model.moaReferenceToggle
 settings.plugins.installModal.skillsReady
+settings.vault.identifierShown
 sidebar.projects.toggle
 skills.hub.installBlockedMessage
 skills.toggleToolset
@@ -84,74 +88,67 @@ ui.sidebar.toggle
 webhooks.toggleFailed
 ```
 
-**Korean copy identical to English (59)** — plain URLs, numeric strings, product names and
-placeholder examples; shipping them would pin a frozen English copy over Hermes's bundled English:
+**Leaves whose Korean copy is identical to English (60)**
 
 ```
-artifacts.colLocationLink
-artifacts.zero
-assistant.catalogInstall.requiresHermes
-butterbar.legal.after
-commandCenter.maintenance.bytes
-composer.themeTryPost
-composer.urlPlaceholder
-composer.voiceEngineLiveShort
-connectorsPage.add.authOauth
-connectorsPage.add.pastePlaceholder
-connectorsPage.add.typeStdio
-connectorsPage.add.url
-cron.deliveryLabels.discord
-cron.deliveryLabels.slack
-cron.deliveryLabels.telegram
-desktop.yoloTitle
-freeTier.providerName
-install.remoteUrlPlaceholder
-messaging.fieldCopy.MATRIX_HOMESERVER.placeholder
-messaging.fieldCopy.MATRIX_USER_ID.placeholder
-messaging.fieldCopy.MATTERMOST_URL.placeholder
-messaging.fieldCopy.SIGNAL_HTTP_URL.placeholder
-modelPicker.pro
-onboarding.pro
-preview.diff
-profiles.remoteOverride.urlPlaceholder
-promptNotices.desktopCommands.historyHermes
-prompts.vaultSaveIdentifierPlaceholder
-rightSidebar.folderTip
-sendDiagnostics.links.discord
-sendDiagnostics.links.github
-sendDiagnostics.links.portal
-settings.appearance.installPlaceholder
-settings.billing.state.autoRefill.notAvailablePill
-settings.config.attachmentSizeUnit
-settings.connections.kindCloud
-settings.connections.kindSsh
-settings.customEndpoints.namePlaceholder
-settings.gateway.cloudSignInTitle
-settings.gateway.cloudTitle
-settings.model.moaTitle
-settings.model.tasks.mcp.label
-settings.nav.mcp
-settings.notifications.testTitle
-settings.plugins.installModal.repoPlaceholder
-settings.vault.cvcField
-settings.vault.identifierShown
-settings.vault.originPlaceholder
-settings.vault.originPlaceholderCheckout
-shell.modelOptions.daybreak
-shell.statusbar.contextUsagePanel.categories.mcp
-shell.statusbar.cron
-shell.statusbar.systemResources.ram
-sidebar.filter.pr
-updates.appName
-updates.versionDetailsDistributionStore
-webhooks.deliverOptions.discord
-webhooks.deliverOptions.slack
-webhooks.deliverOptions.telegram
+artifacts.colLocationLink => URL
+artifacts.zero => 0
+butterbar.legal.after => .
+composer.themeTryPost => .
+composer.urlPlaceholder => https://example.com/post
+composer.voiceEngineLiveShort => GPT-Live
+connectorsPage.add.authOauth => OAuth
+connectorsPage.add.pastePlaceholder => npx -y @modelcontextprotocol/server-filesystem /path/to/dir
+connectorsPage.add.typeStdio => STDIO
+connectorsPage.add.url => URL
+cron.deliveryLabels.discord => Discord
+cron.deliveryLabels.slack => Slack
+cron.deliveryLabels.telegram => Telegram
+desktop.yoloTitle => YOLO
+freeTier.providerName => Nous
+install.remoteUrlPlaceholder => https://gateway.example.com/hermes
+messaging.fieldCopy.MATRIX_HOMESERVER.placeholder => https://matrix.org
+messaging.fieldCopy.MATRIX_USER_ID.placeholder => @hermes:example.org
+messaging.fieldCopy.MATTERMOST_URL.placeholder => https://mattermost.example.com
+messaging.fieldCopy.SIGNAL_HTTP_URL.placeholder => http://127.0.0.1:8080
+modelPicker.pro => Pro
+onboarding.pro => Pro
+preview.diff => DIFF
+profiles.remoteOverride.urlPlaceholder => https://hermes.example.com
+promptNotices.desktopCommands.historyHermes => Hermes
+prompts.vaultSaveIdentifierPlaceholder => you@example.com
+sendDiagnostics.links.discord => Discord
+sendDiagnostics.links.github => GitHub Issues
+sendDiagnostics.links.portal => Nous Portal Support
+settings.appearance.installPlaceholder => publisher.extension
+settings.billing.state.autoRefill.notAvailablePill => —
+settings.config.attachmentSizeUnit => MB
+settings.connections.kindCloud => Hermes Cloud
+settings.connections.kindSsh => SSH
+settings.customEndpoints.namePlaceholder => Axet Proxy
+settings.gateway.cloudSignInTitle => Hermes Cloud
+settings.gateway.cloudTitle => Hermes Cloud
+settings.gateway.webappOauthPaste.placeholder => http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…
+settings.model.moaTitle => Mixture of Agents
+settings.model.subagents.routing.daybreakLabel => Daybreak
+settings.model.tasks.mcp.label => MCP
+settings.nav.mcp => MCP
+settings.notifications.testTitle => Hermes
+settings.plugins.installModal.repoPlaceholder => https://github.com/owner/repo
+settings.vault.cvcField => CVC
+settings.vault.originPlaceholder => https://github.com
+settings.vault.originPlaceholderCheckout => https://shop.example.com
+shell.modelOptions.daybreak => Daybreak
+shell.statusbar.contextUsagePanel.categories.mcp => MCP
+shell.statusbar.cron => Cron
+shell.statusbar.systemResources.ram => RAM
+sidebar.filter.pr => PR
+updates.appName => Hermes
+updates.versionDetailsDistributionStore => Microsoft Store
+webhooks.deliverOptions.discord => Discord
+webhooks.deliverOptions.slack => Slack
+webhooks.deliverOptions.telegram => Telegram
+webhooks.signatureOptions.github => GitHub
+webhooks.signatureOptions.gitlab => GitLab
+webhooks.signatureOptions.linear => Linear
 ```
-
-## Note on the core and TUI catalogs
-
-They mirror the Korean translations Hermes itself bundles (`locales/ko.yaml` and
-`locales/ko.tui.yaml` on `main`). Hermes keeps updating those files upstream; this pack carries the
-`ad2b705b49` (v0.22.6+414) revision so the declared language validates terminal-to-desktop, and a
-partial pack still degrades key-by-key to the bundled English if upstream revises wording.

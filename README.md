@@ -9,16 +9,16 @@ Hermes layers over its bundled English:
 
 | File | Surface | Source it mirrors | Keys |
 | --- | --- | --- | --- |
-| `locales/ko.yaml` | core (Python `t()`: approval prompts, gateway/slash replies, CLI, tips, tool verbs…) | `locales/en.yaml` | 3515 / 3515 |
-| `locales/ko.tui.yaml` | Hermes TUI (`hermes --tui`) | `ui-tui/src/i18n/en.ts` (`locales/_keys.tui.json`) | 1390 / 1390 |
-| `locales/ko.desktop.yaml` | Hermes Desktop | `apps/desktop/src/i18n/en.ts` (`locales/_keys.desktop.json`) | 5449 / 5523 (74 skipped, see below) |
+| `locales/ko.yaml` | core (Python `t()`: approval prompts, gateway/slash replies, CLI, tips, tool verbs…) | `locales/en.yaml` | 3577 / 3577 |
+| `locales/ko.tui.yaml` | Hermes TUI (`hermes --tui`) | `ui-tui/src/i18n/en.ts` (`locales/_keys.tui.json`) | 1445 / 1445 |
+| `locales/ko.desktop.yaml` | Hermes Desktop | `apps/desktop/src/i18n/en.ts` (`locales/_keys.desktop.json`) | 5634 / 5715 (81 skipped, see below) |
 
 The core and TUI catalogs are the Korean translations bundled with Hermes (`locales/ko.yaml`,
-`locales/ko.tui.yaml` on `main`, `ad2b705b49` / v0.22.6+414); the pack carries them so
+`locales/ko.tui.yaml` on `main`, `02f83f432d` / v0.23.4-363); the pack carries them so
 `hermes plugins validate` sees a complete declared language and older installs keep working. The
 Desktop catalog is the pack's added value: the existing Korean desktop overlays from the
 `ko-locale` branch, carried forward to the current English desktop catalog. New and changed
-English strings were translated with **Gemini 3.5 Flash Lite**, then reviewed for terminology and
+English strings were translated during the `v0.23.4` sync, then reviewed for terminology and
 natural Korean.
 
 ## Install
@@ -73,19 +73,21 @@ To go back: `hermes config set display.language en`; to remove:
 
 ### Not translated (fall back to English)
 
-74 Desktop entries are intentionally absent from `ko.desktop.yaml` (the app shows English for them):
+81 Desktop entries are intentionally absent from `ko.desktop.yaml` (the app shows English for them):
 
-- **Structured leaves (4)** — `intro.custom` (the introduction copy lives in JSONL that packs
-  cannot carry), `composer.newSessionPlaceholders`, `composer.followUpPlaceholders` (lists) and
-  `sidebar.projects.branchOff` (returns an object).
-- **Branching / boolean-toggle labels (11)** — function entries whose rendering picks a side on a
-  boolean or count argument instead of echoing it (`desktop.yoloSystem`,
-  `commandCenter.pets.toggleFailed`, `ui.sidebar.toggle`, …). A positional `{0}` string would render
-  the wrong side, so they are left to the bundled English.
-- **59 leaves whose Korean copy is identical to the English one** (plain URLs, numeric strings,
-  product names, `artifacts.zero`, `composer.urlPlaceholder`…). Shipping them would pin stale
-  English text over Hermes's bundled English, so they are dropped; the fallback renders the same
-  text.
+- **Structured leaves (6)** — `intro.custom` (the introduction copy lives in JSONL that packs
+  cannot carry), `sidebar.projects.branchOff` (returns an object), and the four list-valued entries
+  `composer.newSessionPlaceholders`, `composer.followUpPlaceholders`, `settings.backup.keeps`,
+  `settings.backup.replaces` — `hermes plugins validate` rejects non-text leaves.
+- **Branching / passthrough function labels (15)** — function entries whose rendering picks a side on
+  a boolean or count argument instead of echoing it (`desktop.yoloSystem`,
+  `commandCenter.pets.toggleFailed`, `ui.sidebar.toggle`, `messaging.waitingSince`,
+  `assistant.catalogInstall.requiresHermes`, …). A positional `{0}` string would render the wrong
+  side, so they are left to the bundled English.
+- **60 leaves whose Korean copy is identical to the English one** (plain URLs, numeric strings,
+  product names, `artifacts.zero`, `composer.urlPlaceholder`, `settings.gateway.webappOauthPaste.placeholder`…).
+  Shipping them would pin stale English text over Hermes's bundled English, so they are dropped; the
+  fallback renders the same text.
 
 The full list is appended to [VALIDATION.md](/VALIDATION.md). New Hermes strings → add the key
 under the same path as English; unknown keys are reported by `hermes plugins validate` as warnings,
@@ -96,15 +98,15 @@ never errors.
 - Forked from [teknium1/hermes-lang-pl](https://github.com/teknium1/hermes-lang-pl) (structure,
   MIT license).
 - `locales/ko.yaml`, `locales/ko.tui.yaml` — Korean core/TUI translations bundled with
-  [hermes-agent](https://github.com/NousResearch/hermes-agent) `main` (`ad2b705b49`, v0.22.6+414),
-  kept in step with the current English catalogs.
+  [hermes-agent](https://github.com/NousResearch/hermes-agent) `main` (`02f83f432d`, v0.23.4-363),
+  kept in step with the current English catalogs (copied verbatim from the upstream repo).
 - `locales/ko.desktop.yaml` — the Korean desktop overlays originally from the `ko-locale` branch
   (`313fa2eedf`), carried forward to the current `apps/desktop/src/i18n/en.ts`. Each function leaf
-  is expressed as a positional template (734 function entries). New and changed strings were
-  translated with Gemini 3.5 Flash Lite, then passed through a Korean quality review that fixed
-  outdated wording, untranslated text, queue terminology (`줄` → `대기열`), `Gateway` → `게이트웨이`,
-  and provider terminology (`제공자` → `공급자` on Desktop). The dashboard (`web/src`) Korean strings
-  ship with Hermes itself and are not part of a pack surface.
+  is expressed as a positional template (784 function entries). New and changed strings were
+  translated during the v0.23.4 sync, then passed through a Korean quality review that keeps
+  terminology consistent (`Gateway` → `게이트웨이`, `provider` → `공급자`, `sandbox` → `샌드박스`,
+  `compact` → `압축`, `웹 앱`). The dashboard (`web/src`) Korean strings ship with Hermes itself and
+  are not part of a pack surface.
 
 ## Contributing
 
