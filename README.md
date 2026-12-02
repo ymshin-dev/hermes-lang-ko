@@ -9,19 +9,19 @@ Hermes layers over its bundled English:
 
 | File | Surface | Source it mirrors | Keys |
 | --- | --- | --- | --- |
-| `locales/ko.yaml` | core (Python `t()`: approval prompts, gateway/slash replies, CLI, tips, tool verbs…) | `locales/en.yaml` | 3577 / 3577 |
-| `locales/ko.tui.yaml` | Hermes TUI (`hermes --tui`) | `ui-tui/src/i18n/en.ts` (`locales/_keys.tui.json`) | 1445 / 1445 |
-| `locales/ko.desktop.yaml` | Hermes Desktop | `apps/desktop/src/i18n/en.ts` (`locales/_keys.desktop.json`) | 5634 / 5715 (81 skipped, see below) |
+| `locales/ko.yaml` | core (Python `t()`: approval prompts, gateway/slash replies, CLI, tips, tool verbs…) | `locales/en.yaml` | 3538 / 3538 |
+| `locales/ko.tui.yaml` | Hermes TUI (`hermes --tui`) | `ui-tui/src/i18n/en.ts` (`locales/_keys.tui.json`) | 1451 / 1451 |
+| `locales/ko.desktop.yaml` | Hermes Desktop | `apps/desktop/src/i18n/en.ts` (`locales/_keys.desktop.json`) | 5741 / 5822 (81 skipped, see below) |
 
 The core and TUI catalogs are the Korean translations bundled with Hermes (`locales/ko.yaml`,
-`locales/ko.tui.yaml` on `main`, `02f83f432d` / v0.23.4-363), carried verbatim except for the 22
+`locales/ko.tui.yaml` on `main`, `dad1bda147` / v0.23.6-6), carried verbatim except for the 22
 values upstream still ships in English inside the Korean catalog (the `/model --once` and
 `/model` continuation lines, the usage-limit model picker, the Kanban wake messages, the `/fast`
 feature names and two config labels) — those are translated here. The pack carries the catalogs so
 `hermes plugins validate` sees a complete declared language and older installs keep working. The
 Desktop catalog is the pack's added value: the existing Korean desktop overlays from the
 `ko-locale` branch, carried forward to the current English desktop catalog. New and changed
-English strings were translated during the `v0.23.4` sync, then reviewed for terminology and
+English strings were translated during the `v0.23.6` sync, then reviewed for terminology and
 natural Korean.
 
 ## Install
@@ -101,13 +101,13 @@ never errors.
 - Forked from [teknium1/hermes-lang-pl](https://github.com/teknium1/hermes-lang-pl) (structure,
   MIT license).
 - `locales/ko.yaml`, `locales/ko.tui.yaml` — Korean core/TUI translations bundled with
-  [hermes-agent](https://github.com/NousResearch/hermes-agent) `main` (`02f83f432d`, v0.23.4-363),
+  [hermes-agent](https://github.com/NousResearch/hermes-agent) `main` (`dad1bda147`, v0.23.6-6),
   kept in step with the current English catalogs (copied from the upstream repo; 22 values that
   upstream still ships in English are translated in this pack).
 - `locales/ko.desktop.yaml` — the Korean desktop overlays originally from the `ko-locale` branch
   (`313fa2eedf`), carried forward to the current `apps/desktop/src/i18n/en.ts`. Each function leaf
-  is expressed as a positional template (784 function entries). New and changed strings were
-  translated during the v0.23.4 sync, then passed through a Korean quality review that keeps
+  is expressed as a positional template (799 function entries). New and changed strings were
+  translated during the v0.23.6 sync, then passed through a Korean quality review that keeps
   terminology consistent (`Gateway` → `게이트웨이`, `provider` → `공급자`, `sandbox` → `샌드박스`,
   `compact` → `압축`, `웹 앱`). The dashboard (`web/src`) Korean strings ship with Hermes itself and
   are not part of a pack surface.

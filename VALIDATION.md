@@ -1,12 +1,12 @@
-# Validation — v1.2.0
+# Validation — v1.3.0
 
-Sources: hermes-agent `main` @ `02f83f432d` (v0.23.4-363) — `locales/en.yaml` (3,577 keys),
-`locales/_keys.tui.json` (1,445 keys), `locales/_keys.desktop.json` (5,715 keys), and the bundled
+Sources: hermes-agent `main` @ `dad1bda147` (canary v0.23.6-6) — `locales/en.yaml` (3,538 keys),
+`locales/_keys.tui.json` (1,451 keys), `locales/_keys.desktop.json` (5,822 keys), and the bundled
 Korean `locales/ko.yaml` / `locales/ko.tui.yaml`. The Desktop catalog carries the existing
 `ko-locale` overlays forward to the current English catalog; new and changed strings were translated
 and reviewed for terminology and natural Korean during this sync.
 
-Coverage: core 3577/3577 · TUI 1445/1445 · desktop 5634/5715 — 81
+Coverage: core 3538/3538 · TUI 1451/1451 · desktop 5741/5822 — 81
 desktop keys intentionally absent (see the list below).
 
 The core catalog is the bundled Korean one verbatim apart from 22 values upstream still ships in
@@ -32,10 +32,10 @@ keep every `{placeholder}` name intact (0 mismatches).
 ✓ built-in tool collisions — no tools to check
 ✓ security scan — safe
 ✓ no core override — no runtime rebinds of Hermes core
-✓ locale ko.desktop — ko.desktop.yaml: 5634 key(s), 5634 match the English 
+✓ locale ko.desktop — ko.desktop.yaml: 5741 key(s), 5741 match the English 
 desktop catalog
-✓ locale ko.tui — ko.tui.yaml: 1445 key(s), 1445 match the English tui catalog
-✓ locale ko — ko.yaml: 3577 key(s), 3577 match the English core catalog
+✓ locale ko.tui — ko.tui.yaml: 1451 key(s), 1451 match the English tui catalog
+✓ locale ko — ko.yaml: 3538 key(s), 3538 match the English core catalog
 ⚠ no __init__.py — capability probe skipped (manifest-only plugin)
 ◆ Isolation — portable plugin (no Python): runs anywhere
 
@@ -47,13 +47,13 @@ Validation passed.
 ## Key-set / placeholder parity script
 
 ```
-[core]     ko.yaml: 3577 keys · en.yaml: 3577 · missing: 0 · stray: 0 · placeholder_mismatch: 0
-[tui]      ko.tui.yaml: 1445 keys · _keys.tui.json: 1445 · missing: 0 · stray: 0 · placeholder_mismatch: 0
-[desktop]  ko.desktop.yaml: 5634 keys · _keys.desktop.json: 5715 · missing: 81 · stray: 0 · placeholder_mismatch: 0
+[core]     ko.yaml: 3538 keys · en.yaml: 3538 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[tui]      ko.tui.yaml: 1451 keys · _keys.tui.json: 1451 · missing: 0 · stray: 0 · placeholder_mismatch: 0
+[desktop]  ko.desktop.yaml: 5741 keys · _keys.desktop.json: 5822 · missing: 81 · stray: 0 · placeholder_mismatch: 0
 RESULT: PASS (desktop missing = the documented skips listed below)
 ```
 
-Generation-time desktop checks: 784 function leaves are expressed as positional templates. Every
+Generation-time desktop checks: 799 function leaves are expressed as positional templates. Every
 template was derived from the English function with sentinel probing (`⟦i⟧`, then empty-string,
 numeric and boolean replacements — the shapes `apps/desktop/src/i18n/catalog-completeness.test.ts`
 uses); new and changed leaves were translated from the English template with the same argument

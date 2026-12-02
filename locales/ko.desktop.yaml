@@ -1,6 +1,3 @@
-# hermes-lang-ko — Korean Desktop catalog (apps/desktop/src/i18n/en.ts). Function-valued English entries are
-# expressed as strings with positional {0}, {1}, … placeholders in argument order (pack convention).
-
 agents:
   activeCount: '{0}개 활성'
   ageDays: '{0}일 전'
@@ -369,7 +366,7 @@ assistant:
         body: 이 모델은 {0}의 업스트림에서 요청이 제한되고 있습니다. 계정 문제가 아니며, 잠시 후 다시 시도하세요.
         title: 이 모델은 현재 사용량이 많습니다
       usage_window:
-        body: 요금제에 포함된 사용량이 초기화될 때까지 모두 소진되었어요. 계속 사용하려면 /topup에서 크레딧을 충전해 주세요.
+        body: 요금제에 포함된 사용량이 초기화될 때까지 모두 소진되었어요. 계속 사용하려면 /billing topup에서 크레딧을 충전해 주세요.
         title: 포함된 사용량 소진됨
       workspace_unavailable:
         body: 이 채팅이 작업 중인 폴더가 이동되거나 삭제되어 메시지가 실행되지 않았어요. 폴더를 다시 만들거나 프로젝트로 이동을 사용하여 채팅에 새 폴더를 지정한 후 다시 시도해 주세요.
@@ -712,6 +709,11 @@ boot:
     title: 이전 업데이트가 아직 Hermes를 점유하고 있습니다
     titleUnverified: Hermes가 마지막 업데이트의 완료 여부를 확인할 수 없습니다
     unverified: 업데이트 도우미가 지금은 Hermes 설치의 소유자를 확인할 수 없습니다. Hermes는 계속 확인합니다.
+  webapp:
+    ready: Hermes 준비 완료
+    steps:
+      startingConnection: 연결 시작 중
+      startingHermes: Hermes 시작 중…
 butterbar:
   goTo: 공지 {0}/{1} 표시
   legal:
@@ -1075,10 +1077,10 @@ composer:
   attachUrlTitle: URL 붙이기
   attachmentOnly: 첨부만 있는 턴
   attachments: 첨부 {0}개
+  browseAllSessions: 모든 세션 둘러보기…
   commandDescs:
     /agents: 활성 에이전트·실행 작업 보기
     /approvals: 위험 명령 승인 방식 보기·정하기
-    /battery: 상태 표시줄 배터리 표시 켜기·끄기
     /bg: 별도 백그라운드 세션에서 프롬프트 실행
     /blueprint: 청사진 틀에서 자동화 만들기
     /branch: 마지막 메시지를 새 채팅으로 분기
@@ -1086,20 +1088,16 @@ composer:
     /btw: 대화를 끊지 않고 곁다리 질문
     /bundles: 스킬 묶음 나열(여러 스킬 별칭 /<이름>)
     /clear: 새 세션 시작
-    /codex-runtime: OpenAI/Codex 모델용 codex 앱 서버 런타임 켜기·끄기
     /compress: 이 대화 컨텍스트 압축하기
     /context: 컨텍스트 창 자세히 보기
     /copy: 선택·마지막 답변 복사
     /debug: '디버그 보고서(버전, 설정 키, 오류 개수, 로그 텍스트 제외): 개인정보 안내를 표시합니다. /debug upload로 업로드해 링크를 공유합니다'
     /details: 대화 기록 자세 조절
     /diff: 작업 폴더 git 변경 보기
-    /egress: Docker 외부망 프록시 상태 보기
     /export: 프로필(설정·스킬·테마)을 공유 보관으로 내보내기
-    /focus: 집중 보기 — 내 프롬프트와 최종 답만
     /goal: 이룰 때까지 턴마다 이어가는 상시 목표 정하기
     /handoff: 이 세션을 메시징 플랫폼으로 넘기기
     /hatch: 새 펫 만들기(펫 생성기 열기)
-    /heartbeat: 가만히 있으면 이 세션에 다시 들어오는 되풀이 프롬프트
     /help: 데스크톱 슬래시 명령 보기
     /import: 공유 프로필 보관을 새 프로필로 가져오기
     /init: 저장소 훑어 AGENTS.md 프로젝트 지시 만들기·고치기
@@ -1132,14 +1130,11 @@ composer:
     /status: 지금 세션 상태 보기
     /steer: 끊지 않고 다음 도구 호출 뒤에 메시지 넣기
     /stop: 진행 턴·백그라운드 작업 중지
-    /subgoal: 진행 목표에 조건 덧붙이기·관리
-    /subscription: Nous 요금제 보기·브라우저에서 바꾸기
     /suggestions: 추천 자동화 보기(받기·버리기)
     /timestamps: 메시지·/history에 [시:분] 붙이기 켜기·끄기
     /title: 지금 세션 이름 바꾸기
     /tools: '도구 관리: /tools [list|disable|enable] [이름...]'
     /topic: 텔레그램 DM 주제 세션 켜기·보기
-    /topup: Nous 잔액 보기·포털에서 결제 관리
     /undo: 사용자 턴 N개 전으로 돌아가 다시 묻기(기본 1)
     /usage: 토큰 사용·제한 보기, `reset`으로 쌓인 Codex 제한 초기화 쓰기
     /version: Hermes Agent 버전 보기
@@ -1798,6 +1793,9 @@ desktop:
   sessionBusy: 세션 사용 중
   sessionExportFailed: 세션을 내보낼 수 없습니다
   sessionExported: 세션을 내보냈습니다
+  sessionOpenFailed: 이 세션을 열지 못했습니다
+  sessionOwnerConflictBody: 같은 ID의 채팅이 이미 열려 있습니다. 먼저 닫거나 새 창에서 이 채팅을 여세요.
+  sessionOwnerConflictTitle: 이 채팅을 열지 못했습니다
   sessionUnavailable: 세션을 사용할 수 없습니다
   setProfileFailed: 프로필 설정 실패
   skillCommandsAvailable: 스킬 명령어 {0}개 사용 가능
@@ -1861,6 +1859,24 @@ firstRun:
     plugins: 플러그인
     theme: 강조 색상
     tour: 둘러보기
+  guide:
+    appearance: 모양
+    back: 뒤로
+    check: 준비 상태 확인
+    checking: 확인 중…
+    finish: 설정 마치기
+    freeModel: 무료 모델 사용
+    freeUnavailable: 여기서는 무료 모델을 사용할 수 없습니다. 공급자를 연결하거나 나중에 선택하세요.
+    intro: 몇 가지 선택 설정을 마치면 평소처럼 채팅할 수 있습니다. 설정 과정에서 대화는 만들어지지 않습니다.
+    model: 모델 선택
+    privacy: 사용량 지표 공유는 선택 사항입니다.
+    providerNeeded: 메시지를 보내기 전에 공급자를 연결하거나 무료 모델을 사용하세요.
+    providers: 공급자 연결
+    ready: 모델이 준비되었습니다.
+    resume: 설정 이어하기
+    skip: 설정 건너뛰기
+    title: 에이전트 설정하기
+    upgradeRequired: 이 컴퓨터의 Hermes를 업데이트해야 대화 없이 설정을 진행할 수 있습니다. 해당 컴퓨터에서 hermes update를 실행하고 Hermes를 다시 시작한 뒤 재시도하세요. 채팅은 그대로 유지됩니다.
   install: 설치
   installed: 설치됨
   intro:
@@ -1954,6 +1970,21 @@ gatewayGroupOpen:
   lookupFailed: 게이트웨이에서 이 그룹을 찾을 수 없습니다. 다시 시도해 주세요.
   missing: 이 그룹 채팅은 더 이상 존재하지 않습니다.
   opening: 그룹 채팅 여는 중…
+inbox:
+  emptyDesc: 예약 작업이 끝나면 결과가 여기에 표시됩니다.
+  emptyTitle: 아직 결과가 없습니다
+  loadFailed: 인박스를 불러오지 못했습니다
+  loading: 인박스 불러오는 중…
+  markReadFailed: 결과를 읽음으로 표시하지 못했습니다
+  newResultsBody: 인박스를 열어 확인하세요.
+  newResultsTitle: 새 예약 작업 결과 {0}개
+  noPreview: 응답 없이 종료되었습니다.
+  refresh: 새로고침
+  refreshing: 새로고침 중…
+  running: 실행 중
+  title: 인박스
+  unread: 읽지 않음
+  unreadCount: '{0}개 읽지 않음'
 install:
   activeDesc: 일회성 설정입니다. Hermes 설치 프로그램이 종속성을 다운로드하고 컴퓨터를 구성하고 있습니다. 이후 실행 시에는 이 단계를 건너뜁니다.
   applyRemote: 적용 및 재연결
@@ -2041,6 +2072,8 @@ keepAwakeOffer:
   title: Hermes가 작업하는 동안 컴퓨터가 절전 모드에 들어갔습니다
 keybinds:
   actions:
+    agents:
+      new: 새 프로필 (프로필 페이지)
     'appearance.toggleMode': 라이트 / 다크 모드 전환
     'composer.cancel': 팝오버 닫기 · 실행 취소
     'composer.dictate': ' 받아쓰기 시작 / 중지'
@@ -2062,6 +2095,9 @@ keybinds:
     'conversation.scrollPageUp': 대화 한 페이지 위로 스크롤
     'hud.snapToPointer': HUD를 포인터로 이동 (전역, HUD가 열려 있는 동안)
     'keybinds.openPanel': 키보드 단축키 열기
+    nav:
+      back: 뒤로 가기
+      forward: 앞으로 가기
     'nav.agents': 에이전트 열기
     'nav.artifacts': 아티팩트 열기
     'nav.capabilities': 스킬 열기
@@ -2424,7 +2460,6 @@ modelPicker:
   freeTier: 무료 티어
   included: 아래의 모든 모델이 포함되어 있습니다
   includedUsedUp: 포함된 사용량을 모두 소모했습니다
-  largeFootnote: 대형 모델 사용 시 월간 대형 모델 한도가 차감됩니다.
   limitNames:
     day: 일일
     month: 월간
@@ -2454,9 +2489,10 @@ modelPicker:
   today: 오늘
   topTier: 대형 모델 (월간)
   unknown: (알 수 없음)
-  usageLevels:
-    free: 무료
-    top_tier: 대형
+  usageBasis: 1× = {0} 가격
+  usageFree: 무료
+  usageLessTip: '{0}보다 요청당 요금제 사용량을 적게 씁니다.'
+  usageMultiplierTip: '{1}보다 요청당 요금제 사용량을 약 {0}배 씁니다.'
   wasPrice: 기존 가격
   week: 주간
 modelVisibility:
@@ -2633,6 +2669,7 @@ onboarding:
   pickDifferentProvider: 다른 제공업체 고르기
   preparingInstall: Hermes가 설치를 마무리 중이에요. 첫 실행엔 보통 1분 안에 돼요.
   price: Mtok당 입력 {0} / 출력 {1}
+  qwenOAuthDiscontinued: 'Qwen OAuth 로그인이 종료되었습니다. 터미널에서 이 명령을 실행하고 API 키 방식의 Qwen 공급자를 선택한 뒤, 돌아와서 "로그인했습니다"를 선택하세요:'
   recommended: 추천
   reopenAuthPage: 승인 페이지 다시 열기
   reopenVerification: 확인 페이지 다시 열기
@@ -2919,6 +2956,7 @@ promptNotices:
   compactedTurnUnavailable: 채팅 압축 시 요약된 메시지이므로 더 이상 복원하거나 수정할 수 없습니다.
   desktopCommands:
     agentsEmpty: 이 채팅에 활성화된 서브에이전트나 백그라운드 프로세스가 없습니다.
+    backupUsage: '사용법: /backup export [profile] | /backup import — /backup snapshot은 터미널에서 실행합니다'
     checkpointsDisabled: 이 세션에서는 체크포인트가 활성화되어 있지 않습니다 (config.yaml에서 checkpoints.enabled를 설정하세요).
     checkpointsEmpty: 이 작업 디렉터리에 아직 체크포인트가 없습니다.
     checkpointsHeader: '체크포인트 (최신순):'
@@ -2976,6 +3014,8 @@ promptNotices:
     steerQueued: '방향 제어 대기열에 추가됨 — 다음 도구 호출 후에 적용됨: "{0}"'
     steerRejected: 방향 제어 거부됨 — 활성 턴이 없어 다음 턴의 대기열에 추가되었어요
     steerUsage: '사용법: /steer <prompt>'
+    titleCleared: 세션 제목을 지웠습니다.
+    titleSet: '세션 제목 설정됨: {0}'
     undidOne: '{0}개의 메시지를 취소했어요. 삭제된 메시지는 입력창에 있어요'
     undidOther: '{0}개의 메시지를 취소했어요. 삭제된 메시지는 입력창에 있어요'
     undoNothing: 취소할 내용이 없어요
@@ -2989,9 +3029,10 @@ prompts:
   secretSendFailed: 비밀 값을 전송하지 못했습니다
   secretTitle: 비밀 값 필요
   sudoCommandUnavailable: 에이전트가 명령을 제공하지 않았습니다. 대화에서 확인할 수 없는 경우 취소하세요.
-  sudoDesc: sudo 비밀번호를 입력하기 전에 명령을 검토하세요. 비밀번호는 실행 중인 에이전트로 전송되며 이번 세션 동안 캐시됩니다.
+  sudoDesc: sudo 비밀번호를 입력하기 전에 명령을 검토하세요. Hermes는 비밀번호를 메모리에만 보관하고 이 명령과 이 세션의 이후 sudo 명령에만 전달하며, 모델에는 전달하지 않습니다. 명령 출력은 모델로 전달됩니다.
   sudoInstallDesc: 게이트웨이 호스트에 봇 화면 패키지(TigerVNC + Xfce)를 설치하려면 Hermes에 sudo 비밀번호가 필요합니다. 비밀번호는 해당 호스트로만 전송됩니다.
   sudoPlaceholder: sudo 비밀번호
+  sudoRequestClosed: 명령이 비밀번호 입력을 기다리다 중단되었습니다. 다시 실행하세요.
   sudoSendFailed: sudo 비밀번호를 전송하지 못했습니다
   sudoTitle: 관리자 비밀번호
   vaultCodeConfirm: 코드 입력
@@ -3182,7 +3223,7 @@ settings:
     installed: “{0}”을(를) 설치했습니다.
     installing: 설치 중…
     intro: 데스크톱 전용. 모드는 밝기이며, 테마는 팔레트와 채팅 크롬을 결정합니다.
-    introSplashDesc: 빈 채팅에 표시되는 워드마크와 프롬프트입니다.
+    introSplashDesc: 빈 채팅에 표시되는 로고와 프롬프트입니다.
     introSplashTitle: 인트로 스플래시
     modelPricingDesc: 모델 선택기에 백만 토큰당 입력, 출력, 캐시 읽기 가격을 표시합니다.
     modelPricingTitle: 모델 가격
@@ -3226,6 +3267,12 @@ settings:
     reactionsTitle: 메시지 반응
     reasoningCollapsedDesc: 스트리밍된 추론 내용을 직접 펼치기 전까지 접힌 상태로 유지합니다.
     reasoningCollapsedTitle: 기본적으로 생각 과정 접기
+    redesign:
+      embedsTitle: 링크 미리보기
+      introSplashTitle: 환영 화면
+      product: 간단
+      toolViewDesc: 간단은 원시 도구 페이로드를 숨기고, 기술 정보는 입력과 출력을 모두 표시합니다.
+      toolViewTitle: 도구 호출
     removeTheme: 테마 제거
     resumeLastSessionDesc: 활성화하면 앱이 콜드 스타트 시 가장 최근 채팅을 다시 엽니다. 항상 새 채팅으로 시작하려면 끄세요.
     resumeLastSessionTitle: 실행 시 마지막 채팅 다시 열기
@@ -4518,6 +4565,9 @@ settings:
       credits:
         description: 크레딧 액세스가 일시 중지되었거나 복원되었습니다.
         label: 크레딧 알림
+      inbox:
+        description: 예약 작업이 끝나 결과가 인박스에 들어왔습니다.
+        label: 예약 작업 결과
       input:
         description: Hermes가 질문을 했거나 비밀번호 또는 보안 정보가 필요합니다.
         label: 입력 필요
@@ -4628,6 +4678,8 @@ settings:
     connectAnother: 다른 공급자 연결
     connected: 연결됨
     disconnect: 연결 해제
+    disconnectAccount: 계정 연결 해제
+    disconnectConfirm: 공급자에서 Hermes의 접근 권한을 취소하고 이 기기의 자격 증명을 삭제합니다.
     disconnectInTerminal: 연결 해제 (터미널에서 제거 명령 실행)
     failedRemove: '{0}을(를) 제거할 수 없습니다.'
     haveApiKey: API 키를 가지고 계신가요?
@@ -4636,6 +4688,7 @@ settings:
     localEndpoint:
       description: OpenAI 호환 엔드포인트(Zyphra, vLLM, llama.cpp, Ollama 등)를 Hermes에 연결합니다.
       title: 로컬 / 사용자 정의 엔드포인트
+    manageConnections: 연결된 앱 관리
     noKeysMatch: 검색 결과와 일치하는 공급자가 없습니다.
     noProviderKeys: 사용 가능한 공급자 API 키가 없습니다.
     otherProviders: 기타 공급자
@@ -4646,7 +4699,12 @@ settings:
     removeTerminalRunning: 터미널에서 {0} 연결 해제 중…
     removedMessage: '{0}이(가) 제거되었습니다.'
     removedTitle: 계정이 제거되었습니다.
+    revokeFailedMessage: '{0}의 로컬 로그인은 제거했지만 원격 권한 취소는 실패했습니다.'
+    revokeFailedMessageWithUrl: '{0}의 로컬 로그인은 제거했지만 원격 권한 취소는 실패했습니다. {1}에서 접근 권한을 취소하세요.'
+    revokeFailedTitle: 로컬 자격 증명은 제거됨 — 원격 권한 취소 실패
     searchKeys: 공급자 검색…
+    signOutConfirm: 이 계정으로 로그인된 다른 기기는 연결 상태가 유지됩니다.
+    signOutLocal: 이 기기에서 로그아웃
   quickEntry:
     active: 단축키가 활성화되었습니다.
     enabledDesc: 어디서나 전역 단축키로 작은 작성기를 불러와 Hermes를 열지 않고 프롬프트를 전송하세요.
@@ -5021,19 +5079,27 @@ shell:
     smartDescription: 작업을 자동으로 평가하고 필요할 때 묻기
     title: 승인 모드
   gatewayMenu:
+    checkAgain: 다시 확인
     checkingInference: 추론 확인 중
     connected: 연결됨
     connecting: 연결 중
     connection: '연결: {0}'
+    connectionLabel: 연결
     disconnected: 연결 끊김
     gateway: 게이트웨이
+    inferenceLabel: 추론
     inferenceNotReady: 추론 준비 안 됨
     inferenceReady: 추론 준비됨
+    machineSettings: 게이트웨이
+    machineStatus: '{0} 상태: {1}'
     messagingPlatforms: 메시징 플랫폼
     offline: 오프라인
     openSystem: 시스템 패널 열기
     recentActivity: 최근 활동
     reconnectGateway: 게이트웨이 재연결
+    restartBody: 이 게이트웨이에서 실행 중인 턴이 중지됩니다. 몇 초 뒤 다시 시작되며 스스로 재연결합니다.
+    restartTitle: 게이트웨이를 다시 시작할까요?
+    switchToMachine: 이 게이트웨이로 전환
     viewAllLogs: 모든 로그 보기 →
   modelMenu:
     addFavorite: 즐겨찾기에 추가
@@ -5158,6 +5224,10 @@ shell:
     openStarmap: 메모리 그래프 열기
     openWebhooks: 웹훅 열기
     planUsageTitle: 플랜 사용량의 {0} 사용됨 · 결제 열기
+    promptCacheCold: 캐시 만료
+    promptCacheColdTitle: 프롬프트 캐시가 만료되었습니다 — 다음 메시지는 전체 프롬프트를 원래 가격으로 다시 처리합니다
+    promptCacheLive: 캐시 유지
+    promptCacheLiveTitle: 프롬프트 캐시가 {0}까지 유지됩니다 — 다음 메시지는 캐시를 재사용해 비용이 줄고 더 빨리 시작합니다
     providerModelTitle: '{0} · {1}'
     releaseAvailable: 버전 {0}을(를) 사용할 수 있습니다.
     resetStatusbar: 기본값으로 초기화
@@ -5181,6 +5251,7 @@ shell:
     toggleContextUsage: 컨텍스트 미터
     toggleFreeTier: 무료 티어
     togglePlanUsage: 플랜 사용량
+    togglePromptCache: 프롬프트 캐시
     toggleRunningTimer: 턴 타이머
     toggleSessionTimer: 세션 타이머
     toggleTerminal: 터미널
@@ -5260,6 +5331,7 @@ sidebar:
     artifacts: 아티팩트
     capabilities: 기능
     cron: 예약 작업
+    inbox: 인박스
     messaging: 메시징
     new-session: 새 세션
   newSessionIn: '{0}에 새 세션'
@@ -5408,6 +5480,34 @@ sidebar:
     title: 세션 DB가 손상됐어요
   terminal: 터미널
   toolCallCount: 도구 호출 {0}회
+simplifiedAgents:
+  agents: 에이전트
+  chatCount: 채팅 {0}개
+  chatCountAtLeast: 채팅 {0}개 이상
+  chats: 채팅
+  description: 새 탐색, 사이드바, 채팅 레이아웃을 사용합니다. 끄면 기존 인터페이스로 돌아갑니다.
+  feedbackPlaceholder: 이유 선택
+  feedbackReasons:
+    hard_to_navigate: 탐색이 더 어려웠어요
+    missing_chats: 내 채팅을 찾을 수 없었어요
+    missing_features: 필요한 기능이 없었어요
+    other: 기타
+    performance: 느리거나 버그가 많았어요
+    prefer_classic: 기존 인터페이스가 더 좋아요
+  feedbackThanks: 피드백 감사합니다.
+  feedbackTitle: 왜 되돌리시나요? (선택)
+  hideChats: 채팅 숨기기
+  hidePanel: 패널 숨기기
+  library: 라이브러리
+  noChats: 아직 채팅이 없습니다
+  settings: 에이전트 설정
+  showAllChats: 전체 보기 ({0})
+  showChats: 채팅 표시
+  showFewerChats: 접기
+  showMoreChats: 더 보기
+  showPanel: 패널 표시
+  switchBackToClassic: 기존 인터페이스로 전환
+  title: 개편된 인터페이스
 skillDeepLink:
   destinationChanged: 대상이 변경되었어요. 이 대화상자를 닫고 설치 링크를 다시 열어주세요.
   installComplete: “{0}”이(가) 설치되었습니다.
@@ -5419,6 +5519,7 @@ skillDeepLink:
   source: 소스
   thisComputer: 이 컴퓨터
 skills:
+  agentScopeHint: 변경 사항은 이 에이전트에만 적용됩니다. 기존 대화는 지금의 도구를 그대로 사용합니다.
   all: 모두
   appliesToNewSessions: '{0}은(는) 새 세션에 적용됩니다.'
   archive: 아카이브
@@ -5485,6 +5586,7 @@ skills:
     verdictDangerous: 위험
     verdictSafe: 안전
     viewScan: 검사 결과 보기
+  inventoryScopeHint: 설치는 선택한 에이전트와 컴퓨터 범위에 적용됩니다. 에이전트별 도구 활성화와 재정의는 에이전트 설정에 있습니다. 호스팅 커넥터 계정은 같은 Nous 계정을 쓰는 에이전트끼리 공유됩니다.
   loading: 기능 로드 중...
   lock: 잠금
   lockHint: 잠겨 있는 동안에는 에이전트가 이 스킬을 변경할 수 없어요. 직접 편집할 수는 있어요.
@@ -5497,6 +5599,8 @@ skills:
   noToolsetsTitle: 도구 세트를 찾을 수 없습니다
   officialCatalog: 설치 가능
   officialPill: 공식
+  openAgentSettings: 프로필 설정
+  openToolLibrary: 도구 라이브러리 둘러보기
   plugins:
     agentBlurb: 선택한 프로필용 에이전트(도구, 훅, 공급자)를 확장합니다. 게이트웨이를 재시작한 후 적용됩니다.
     agentTitle: 에이전트 플러그인
@@ -5505,6 +5609,10 @@ skills:
     autoUpdateFailed: 플러그인 자동 업데이트를 변경하지 못했습니다
     autoUpdateTip: 게이트웨이가 확인할 때({0}시간마다) 플러그인 업데이트를 자동 적용합니다. 업데이트된 코드는 새 세션에서 로드됩니다.
     catalogProvenance: Hermes 카탈로그에서 설치되었습니다.
+    checkFailed: 업데이트를 확인하지 못했습니다
+    checkForUpdates: 업데이트 확인
+    checkUnsupported: 이 백엔드에서는 플러그인 업데이트를 확인할 수 없습니다. 사용하려면 Hermes를 업데이트하세요
+    checkingForUpdates: 확인 중…
     deepLinkCatalogInvalidName: 링크의 카탈로그 이름이 없거나 잘못되었습니다.
     deepLinkCatalogUnavailable: Hermes 플러그인 카탈로그를 로드할 수 없습니다. 연결 상태를 확인하고 링크를 다시 여세요.
     deepLinkCatalogUnknown: “{0}”은(는) Hermes 플러그인 카탈로그에 없습니다. 설치된 항목이 없습니다.
@@ -5604,6 +5712,7 @@ skills:
     updateToPin: '{0}(으)로 업데이트'
     updated: '{0}이(가) 현재 카탈로그 고정 버전으로 업데이트되었습니다. 적용하려면 게이트웨이를 재시작하세요.'
     updatedGit: '{0}이(가) 최신 커밋으로 업데이트되었습니다.'
+    updatesAvailable: 플러그인 업데이트 {0}개 있음
     updatingAll: 업데이트 중…
   provenance:
     agent: 학습됨
@@ -5611,8 +5720,10 @@ skills:
     hub: 허브
   refresh: 스킬 새로고침
   refreshing: 스킬 새로고침 중
+  remotePluginHint: 이 프로필의 게이트웨이에서 플러그인을 관리하세요. 플러그인 설치는 연결된 게이트웨이를 사용합니다.
   searchSkills: 스킬 검색...
   searchToolsets: 도구 검색...
+  showAllToolsets: 전체 {0}개 표시
   skillArchivedMessage: hermes curator restore를 통해 복원할 수 있습니다.
   skillArchivedTitle: 스킬 보관됨
   skillDisabled: 스킬 비활성화됨
@@ -5626,6 +5737,7 @@ skills:
   tabPlugins: 플러그인
   tabSkills: 스킬
   tabToolsets: 도구
+  toolSecretsHint: 이 에이전트가 사용하는 API 키, 엔드포인트, 공급자입니다. 공급자 로그인은 에이전트끼리 공유될 수 있고, 호스팅 커넥터 계정은 같은 Nous 계정을 쓰는 에이전트끼리 공유됩니다.
   toolsetDisabled: 도구 셋 비활성화됨
   toolsetEnabled: 도구 셋 활성화됨
   toolsetsEnabled: 툴셋 {0}/{1}개 활성화됨
@@ -6113,6 +6225,7 @@ zones:
   pluginDisabledBody: 창을 다시 표시하려면 Capabilities → 플러그인에서 다시 활성화하세요.
   reload: 새로고침
   reset: 재설정
+  resizePanes: 창 크기 조절
   restore: 복원
   saveApply: 저장 및 적용
   saveCurrentAs: 현재 배치를 템플릿으로 저장
